@@ -141,7 +141,7 @@ export function TopBar({
 
       {/* Zone 3: View Mode Segmented Control */}
       <div
-        className="flex items-center p-1 brand-gradient-soft border border-white/70 shadow-sm shadow-violet-600/10 rounded-xl shrink-0"
+        className="flex items-center p-1 brand-gradient-soft border border-white/70 shadow-sm shadow-violet-300/40 rounded-xl shrink-0"
         role="group"
         aria-label="Mode tampilan"
       >
@@ -152,7 +152,7 @@ export function TopBar({
           aria-label="Tampilan daftar"
           className={`h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
             viewMode === 'list'
-              ? 'brand-gradient text-white shadow-md shadow-violet-600/25'
+              ? 'brand-gradient text-indigo-950 shadow-md shadow-violet-300/50'
               : 'text-slate-700 hover:text-violet-800 hover:bg-white/70'
           }`}
         >
@@ -166,7 +166,7 @@ export function TopBar({
           aria-label="Tampilan kisi"
           className={`h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
             viewMode === 'grid'
-              ? 'brand-gradient text-white shadow-md shadow-violet-600/25'
+              ? 'brand-gradient text-indigo-950 shadow-md shadow-violet-300/50'
               : 'text-slate-700 hover:text-violet-800 hover:bg-white/70'
           }`}
         >

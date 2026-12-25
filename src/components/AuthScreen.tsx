@@ -70,14 +70,14 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
         {/* Top Wordmark */}
         <header className="flex items-center justify-between">
           <div className="flex items-center gap-2.5 text-slate-900">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl brand-gradient shadow-lg shadow-violet-600/30 text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl brand-gradient shadow-lg shadow-violet-300/60 text-indigo-950">
               <Cloud className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="font-display text-xl font-bold tracking-tight whitespace-nowrap gradient-text">
               AwanKu
             </span>
           </div>
-          <span className="text-xs font-semibold text-violet-700 bg-violet-100/80 border border-violet-200/70 rounded-full px-2.5 py-1 whitespace-nowrap">
+          <span className="text-xs font-semibold text-violet-800 bg-white/70 border border-white rounded-full px-2.5 py-1 shadow-sm shadow-violet-300/40 whitespace-nowrap">
             Storage Internal PC
           </span>
         </header>
@@ -99,7 +99,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
 
           {/* Mode Segmented Control */}
           <div
-            className="grid grid-cols-2 gap-1 p-1 brand-gradient-soft border border-white/70 shadow-sm shadow-violet-600/10 rounded-xl mb-5"
+            className="grid grid-cols-2 gap-1 p-1 brand-gradient-soft border border-white/70 shadow-sm shadow-violet-300/40 rounded-xl mb-5"
             role="tablist"
             aria-label="Pilih mode autentikasi"
           >
@@ -113,7 +113,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
               }}
               className={`py-2 px-4 text-sm font-medium rounded-md transition-colors whitespace-nowrap ${
                 mode === 'login'
-                  ? 'brand-gradient text-white shadow-md shadow-violet-600/25'
+                  ? 'brand-gradient text-indigo-950 shadow-md shadow-violet-300/50'
                   : 'text-slate-700 hover:text-violet-800 hover:bg-white/70'
               }`}
             >
@@ -129,7 +129,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
               }}
               className={`py-2 px-4 text-sm font-medium rounded-md transition-colors whitespace-nowrap ${
                 mode === 'register'
-                  ? 'brand-gradient text-white shadow-md shadow-violet-600/25'
+                  ? 'brand-gradient text-indigo-950 shadow-md shadow-violet-300/50'
                   : 'text-slate-700 hover:text-violet-800 hover:bg-white/70'
               }`}
             >
@@ -207,7 +207,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full h-11 mt-1 inline-flex items-center justify-center gap-2 rounded-xl brand-gradient shadow-md shadow-violet-600/25 px-5 text-sm font-semibold text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 disabled:opacity-60 transition-colors whitespace-nowrap"
+              className="w-full h-11 mt-1 inline-flex items-center justify-center gap-2 rounded-xl brand-gradient shadow-md shadow-violet-300/50 px-5 text-sm font-bold text-indigo-950 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 disabled:opacity-60 transition-colors whitespace-nowrap"
             >
               <span>
                 {submitting
@@ -246,7 +246,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
       </div>
 
       {/* Right Editorial Showcase Column */}
-      <aside className="hidden lg:block lg:col-span-6 xl:col-span-7 relative h-full overflow-hidden bg-indigo-950">
+      <aside className="hidden lg:block lg:col-span-6 xl:col-span-7 relative h-full overflow-hidden bg-violet-200">
         {!imageFailed ? (
           <img
             src={EDITORIAL_VAULT_IMAGE}
@@ -256,17 +256,17 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
-          <div className="absolute inset-0 h-full w-full bg-gradient-to-br from-sky-600 via-violet-700 to-fuchsia-600" />
+          <div className="absolute inset-0 h-full w-full bg-gradient-to-br from-sky-300 via-violet-300 to-pink-300" />
         )}
 
         {/* Measured Contrast Scrim */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-indigo-950/95 via-violet-950/45 to-fuchsia-600/15"
+          className="absolute inset-0 bg-gradient-to-t from-indigo-950/85 via-violet-900/35 to-pink-300/20"
           aria-hidden="true"
         />
 
         <div className="absolute inset-x-0 bottom-0 p-10 xl:p-14 text-white">
-          <p className="text-sm font-semibold text-amber-300 tracking-wide mb-2.5">
+          <p className="text-sm font-semibold text-amber-200 tracking-wide mb-2.5">
             Kendali Penuh Atas Data Anda
           </p>
           <h2 className="font-display text-3xl xl:text-[2.1rem] font-semibold tracking-tight leading-snug max-w-xl text-balance">

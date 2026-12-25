@@ -150,7 +150,7 @@ export function CreateFolderModal({ parentName, onClose, onSubmit }: CreateFolde
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60"
+            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-sm font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60"
           >
             {saving ? 'Menyimpan...' : 'Buat Folder'}
           </button>
@@ -252,7 +252,7 @@ export function RenameModal({ itemType, currentName, currentColor = 'blue', onCl
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60"
+            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-sm font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60"
           >
             {saving ? 'Menyimpan...' : 'Simpan Nama'}
           </button>
@@ -398,7 +398,7 @@ export function MoveItemModal({ target, allFolders, onClose, onConfirmMove }: Mo
             type="button"
             disabled={!canConfirm || moving}
             onClick={handleConfirm}
-            className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-50"
+            className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-sm font-bold text-indigo-950 hover:brightness-105 disabled:opacity-50"
           >
             <FolderInput className="h-4 w-4" aria-hidden="true" />
             <span>{moving ? 'Memindahkan...' : 'Pindahkan ke Sini'}</span>
@@ -600,7 +600,7 @@ export function QuickNoteModal({ parentName, onClose, onSubmit }: QuickNoteModal
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60"
+            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-sm font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60"
           >
             {saving ? 'Menyimpan...' : 'Simpan Dokumen'}
           </button>

@@ -74,7 +74,7 @@ const FOLDER_COLOR_CLASS: Record<string, string> = {
 function FileTypeIcon({ file, className = 'h-5 w-5' }: { file: FileItem; className?: string }) {
   const category = getFileCategory(file.mimeType, file.name);
   if (category === 'image') return <ImageIcon className={`${className} text-emerald-600`} aria-hidden="true" />;
-  if (category === 'media') return <Film className={`${className} text-fuchsia-600`} aria-hidden="true" />;
+  if (category === 'media') return <Film className={`${className} text-pink-500`} aria-hidden="true" />;
   if (category === 'archive') return <Archive className={`${className} text-orange-500`} aria-hidden="true" />;
   if (category === 'document') return <FileText className={`${className} text-violet-600`} aria-hidden="true" />;
   return <FileIcon className={`${className} text-sky-600`} aria-hidden="true" />;
@@ -222,11 +222,11 @@ export function FileBrowser({
         onDragOver={handleContainerDragOver}
         onDragLeave={() => setExternalDragActive(false)}
         onDrop={handleContainerDrop}
-        className={`rounded-3xl border-2 border-dashed bg-white/75 backdrop-blur px-6 py-16 text-center shadow-xl shadow-violet-600/10 transition-colors ${
+        className={`rounded-3xl border-2 border-dashed bg-white/75 backdrop-blur px-6 py-16 text-center shadow-xl shadow-violet-300/40 transition-colors ${
           externalDragActive ? 'border-blue-500 bg-blue-50/50' : 'border-slate-300'
         }`}
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl brand-gradient text-white shadow-lg shadow-violet-600/30 mb-4">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl brand-gradient text-indigo-950 shadow-lg shadow-violet-600/30 mb-4">
           {isTrash ? <Trash2 className="h-6 w-6" /> : <Folder className="h-6 w-6" />}
         </div>
         <h2 className="font-display text-base font-semibold text-slate-900">
@@ -262,7 +262,7 @@ export function FileBrowser({
               <button
                 type="button"
                 onClick={onUploadClick}
-                className="h-10 inline-flex items-center gap-2 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-sm font-semibold text-white hover:brightness-110"
+                className="h-10 inline-flex items-center gap-2 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-sm font-bold text-indigo-950 hover:brightness-105"
               >
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 <span>Unggah File Pertama</span>
@@ -293,9 +293,9 @@ export function FileBrowser({
     >
       {/* External OS File Drop Overlay */}
       {externalDragActive && (
-        <div className="fixed inset-0 z-30 pointer-events-none flex items-center justify-center bg-violet-950/25 backdrop-blur-[2px]">
-          <div className="rounded-3xl border-2 border-dashed border-fuchsia-500 bg-white/95 px-10 py-8 text-center shadow-2xl shadow-fuchsia-600/25">
-            <Upload className="mx-auto h-8 w-8 text-fuchsia-600 mb-3" />
+        <div className="fixed inset-0 z-30 pointer-events-none flex items-center justify-center bg-violet-300/30 backdrop-blur-[2px]">
+          <div className="rounded-3xl border-2 border-dashed border-pink-300 bg-white/95 px-10 py-8 text-center shadow-2xl shadow-pink-300/50">
+            <Upload className="mx-auto h-8 w-8 text-pink-500 mb-3" />
             <p className="font-display text-base font-semibold text-slate-900">
               Lepaskan berkas untuk mengunggah ke folder ini
             </p>
@@ -316,7 +316,7 @@ export function FileBrowser({
             <button
               type="button"
               onClick={() => onMoveFiles(selectedFiles)}
-              className="h-8 inline-flex items-center gap-1.5 rounded-md brand-gradient shadow-md shadow-violet-600/25 px-3 text-xs font-semibold text-white hover:brightness-110 whitespace-nowrap"
+              className="h-8 inline-flex items-center gap-1.5 rounded-md brand-gradient shadow-md shadow-violet-300/50 px-3 text-xs font-bold text-indigo-950 hover:brightness-105 whitespace-nowrap"
             >
               <FolderInput className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Pindahkan Terpilih</span>

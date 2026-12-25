@@ -5,34 +5,40 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* AwanKu aurora palette, guided by UI/UX Pro Max:
-     folder blue + file amber, extended with violet, fuchsia, and cyan. */
+  /* AwanKu pastel palette, guided by UI/UX Pro Max:
+     soft pink and lavender surfaces, trust blue, peach, and mint,
+     with deep indigo text so pastel buttons stay readable. */
   --color-brand-50: #eef4ff;
   --color-brand-100: #dbeafe;
   --color-brand-500: #3b82f6;
   --color-brand-600: #2563eb;
   --color-brand-700: #1d4ed8;
   --color-accent-500: #d97706;
-  --color-aurora-violet: #7c3aed;
-  --color-aurora-fuchsia: #d946ef;
-  --color-aurora-cyan: #06b6d4;
+  --color-aurora-violet: #a78bfa;
+  --color-aurora-fuchsia: #f0abfc;
+  --color-aurora-cyan: #67e8f9;
+  --color-pastel-blush: #fdf2f8;
+  --color-pastel-lavender: #ede9fe;
+  --color-pastel-sky: #e0f2fe;
+  --color-pastel-peach: #ffedd5;
+  --color-pastel-mint: #d1fae5;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     color: #0f172a;
-    background-color: #eef4ff;
+    background-color: #fdf7fb;
   }
 
   body {
     min-height: 100vh;
     background:
-      radial-gradient(42rem 28rem at -8% -12%, rgb(56 189 248 / 0.34), transparent 62%),
-      radial-gradient(38rem 26rem at 108% -8%, rgb(217 70 239 / 0.26), transparent 64%),
-      radial-gradient(34rem 24rem at 72% 112%, rgb(251 191 36 / 0.24), transparent 66%),
-      radial-gradient(30rem 22rem at 18% 108%, rgb(52 211 153 / 0.2), transparent 64%),
-      linear-gradient(135deg, #eff6ff 0%, #f5f3ff 48%, #fdf2f8 100%);
+      radial-gradient(42rem 28rem at -8% -12%, rgb(186 230 253 / 0.75), transparent 62%),
+      radial-gradient(38rem 26rem at 108% -8%, rgb(251 207 232 / 0.8), transparent 64%),
+      radial-gradient(34rem 24rem at 72% 112%, rgb(254 215 170 / 0.65), transparent 66%),
+      radial-gradient(30rem 22rem at 18% 108%, rgb(167 243 208 / 0.55), transparent 64%),
+      linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 46%, #fdf2f8 78%, #fff7ed 100%);
     background-attachment: fixed;
   }
 
@@ -41,7 +47,7 @@
   }
 
   ::selection {
-    background: rgb(124 58 237 / 0.22);
+    background: rgb(196 181 253 / 0.45);
     color: #312e81;
   }
 }
@@ -49,42 +55,43 @@
 @layer components {
   /* Primary brand gradient used for calls to action, progress, and logos. */
   .brand-gradient {
-    background-image: linear-gradient(120deg, #0284c7 0%, #2563eb 34%, #7c3aed 72%, #d946ef 115%);
+    background-image: linear-gradient(120deg, #7dd3fc 0%, #a5b4fc 38%, #d8b4fe 72%, #f9a8d4 115%);
   }
 
   .brand-gradient-soft {
-    background-image: linear-gradient(120deg, rgb(224 242 254 / 0.92), rgb(237 233 254 / 0.92) 52%, rgb(253 242 248 / 0.92));
+    background-image: linear-gradient(120deg, rgb(224 242 254 / 0.95), rgb(237 233 254 / 0.95) 46%, rgb(252 231 243 / 0.95) 78%, rgb(255 237 213 / 0.95));
   }
 
   .sidebar-aurora {
     background:
-      radial-gradient(22rem 16rem at -30% -8%, rgb(56 189 248 / 0.5), transparent 64%),
-      radial-gradient(20rem 15rem at 118% 18%, rgb(217 70 239 / 0.42), transparent 66%),
-      radial-gradient(18rem 14rem at 50% 112%, rgb(251 191 36 / 0.28), transparent 68%),
-      linear-gradient(180deg, #172554 0%, #312e81 46%, #581c87 100%);
+      radial-gradient(22rem 16rem at -30% -8%, rgb(186 230 253 / 0.9), transparent 64%),
+      radial-gradient(20rem 15rem at 118% 18%, rgb(251 207 232 / 0.9), transparent 66%),
+      radial-gradient(18rem 14rem at 50% 112%, rgb(254 215 170 / 0.8), transparent 68%),
+      radial-gradient(16rem 12rem at 0% 72%, rgb(167 243 208 / 0.55), transparent 68%),
+      linear-gradient(180deg, #e0f2fe 0%, #ede9fe 46%, #fce7f3 100%);
   }
 
   .auth-aurora {
     background:
-      radial-gradient(30rem 20rem at -18% -12%, rgb(56 189 248 / 0.32), transparent 62%),
-      radial-gradient(26rem 18rem at 112% 8%, rgb(217 70 239 / 0.24), transparent 64%),
-      radial-gradient(24rem 16rem at 50% 116%, rgb(251 191 36 / 0.24), transparent 66%),
-      linear-gradient(160deg, #ffffff 0%, #eff6ff 52%, #faf5ff 100%);
+      radial-gradient(30rem 20rem at -18% -12%, rgb(186 230 253 / 0.85), transparent 62%),
+      radial-gradient(26rem 18rem at 112% 8%, rgb(251 207 232 / 0.85), transparent 64%),
+      radial-gradient(24rem 16rem at 50% 116%, rgb(254 215 170 / 0.75), transparent 66%),
+      linear-gradient(160deg, #ffffff 0%, #f0f9ff 42%, #fdf2f8 100%);
   }
 
   .gradient-text {
-    background-image: linear-gradient(100deg, #0284c7, #2563eb 34%, #7c3aed 68%, #db2777);
+    background-image: linear-gradient(100deg, #0284c7, #6366f1 38%, #a855f7 68%, #ec4899);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .colorful-card {
-    box-shadow: 0 10px 28px -18px rgb(76 29 149 / 0.42);
+    box-shadow: 0 10px 28px -18px rgb(167 139 250 / 0.55);
   }
 
   .colorful-card:hover {
-    box-shadow: 0 18px 38px -20px rgb(124 58 237 / 0.5);
+    box-shadow: 0 18px 38px -20px rgb(196 181 253 / 0.75);
   }
 }
 
@@ -103,12 +110,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #38bdf8, #818cf8, #e879f9);
+  background: linear-gradient(180deg, #7dd3fc, #c4b5fd, #f9a8d4);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #0284c7, #7c3aed, #db2777);
+  background: linear-gradient(180deg, #38bdf8, #a78bfa, #f472b6);
 }
 
 @media (prefers-reduced-motion: reduce) {

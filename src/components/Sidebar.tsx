@@ -110,10 +110,10 @@ export function Sidebar({
             style={{ paddingLeft: `${8 + node.depth * 14}px` }}
             className={`group flex items-center gap-1 pr-2 py-1 rounded-md transition-colors ${
               isDragTarget
-                ? 'bg-amber-400/25 ring-1 ring-amber-300'
+                ? 'bg-amber-200/80 ring-1 ring-amber-300'
                 : isActive
-                  ? 'bg-white/15 text-white shadow-inner shadow-white/10 ring-1 ring-white/20'
-                  : 'text-indigo-100 hover:bg-white/10 hover:text-white'
+                  ? 'bg-white/85 text-violet-900 font-semibold shadow-md shadow-violet-300/40 ring-1 ring-white'
+                  : 'text-slate-700 hover:bg-white/60 hover:text-slate-900'
             }`}
           >
             {hasChildren ? (
@@ -121,7 +121,7 @@ export function Sidebar({
                 type="button"
                 onClick={() => toggleExpand(node.folder.id)}
                 aria-label={`${isExpanded ? 'Tutup' : 'Buka'} subfolder ${node.folder.name}`}
-                className="h-6 w-5 flex items-center justify-center rounded text-indigo-300 hover:text-white shrink-0"
+                className="h-6 w-5 flex items-center justify-center rounded text-slate-500 hover:text-slate-900 shrink-0"
               >
                 {isExpanded ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
               </button>
@@ -135,12 +135,12 @@ export function Sidebar({
                 onSelectNav('all', node.folder.id);
                 onCloseMobile();
               }}
-              className="flex-1 min-w-0 flex items-center gap-2 py-1 text-left text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded"
+              className="flex-1 min-w-0 flex items-center gap-2 py-1 text-left text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded"
             >
               {isActive ? (
-                <FolderOpen className="h-4 w-4 text-amber-300 fill-amber-400/30 shrink-0" aria-hidden="true" />
+                <FolderOpen className="h-4 w-4 text-amber-500 fill-amber-200 shrink-0" aria-hidden="true" />
               ) : (
-                <Folder className="h-4 w-4 text-amber-300/90 fill-amber-400/20 group-hover:text-amber-200 shrink-0" aria-hidden="true" />
+                <Folder className="h-4 w-4 text-amber-500 fill-amber-100 group-hover:text-amber-600 shrink-0" aria-hidden="true" />
               )}
               <span className="truncate">{node.folder.name}</span>
             </button>
@@ -163,18 +163,18 @@ export function Sidebar({
     .toUpperCase();
 
   const sidebarContent = (
-    <div className="flex h-full flex-col sidebar-aurora text-white border-r border-indigo-950/40 shadow-2xl shadow-indigo-950/20">
+    <div className="flex h-full flex-col sidebar-aurora text-slate-800 border-r border-white/70 shadow-xl shadow-violet-300/30">
       {/* Brand Header */}
-      <div className="flex items-center justify-between px-5 h-16 border-b border-white/10 shrink-0">
+      <div className="flex items-center justify-between px-5 h-16 border-b border-white/70 shrink-0">
         <button
           type="button"
           onClick={() => {
             onSelectNav('all', null);
             onCloseMobile();
           }}
-          className="flex items-center gap-2.5 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-md"
+          className="flex items-center gap-2.5 text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-md"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 border border-white/25 backdrop-blur text-white shrink-0 shadow-lg shadow-fuchsia-950/20">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl brand-gradient border border-white/70 text-indigo-950 shrink-0 shadow-md shadow-violet-300/50">
             <Cloud className="h-4 w-4" aria-hidden="true" />
           </span>
           <span className="font-display text-lg font-bold tracking-tight whitespace-nowrap">AwanKu</span>
@@ -184,21 +184,21 @@ export function Sidebar({
           type="button"
           onClick={onCloseMobile}
           aria-label="Tutup menu navigasi"
-          className="lg:hidden h-9 w-9 flex items-center justify-center rounded-lg text-indigo-100 hover:bg-white/10 hover:text-white"
+          className="lg:hidden h-9 w-9 flex items-center justify-center rounded-lg text-slate-600 hover:bg-white/70 hover:text-slate-900"
         >
           <X className="h-5 w-5" />
         </button>
       </div>
 
       {/* Primary Action Buttons */}
-      <div className="p-4 space-y-2 border-b border-white/10 shrink-0">
+      <div className="p-4 space-y-2 border-b border-white/70 shrink-0">
         <button
           type="button"
           onClick={() => {
             onUploadClick();
             onCloseMobile();
           }}
-          className="w-full h-10 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 shadow-lg shadow-pink-950/30 px-4 text-sm font-bold text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-1 focus-visible:ring-offset-indigo-950 transition-colors whitespace-nowrap"
+          className="w-full h-10 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-200 via-orange-200 to-pink-300 shadow-md shadow-pink-300/50 px-4 text-sm font-bold text-amber-950 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-1 transition-colors whitespace-nowrap"
         >
           <Upload className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Unggah File</span>
@@ -211,9 +211,9 @@ export function Sidebar({
               onNewFolderClick();
               onCloseMobile();
             }}
-            className="h-9 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 backdrop-blur px-2.5 text-xs font-semibold text-white hover:bg-white/20 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 transition-colors whitespace-nowrap"
+            className="h-9 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/80 bg-white/60 backdrop-blur px-2.5 text-xs font-semibold text-slate-800 shadow-sm shadow-violet-300/30 hover:bg-white/90 hover:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 transition-colors whitespace-nowrap"
           >
-            <FolderPlus className="h-3.5 w-3.5 text-amber-300 shrink-0" aria-hidden="true" />
+            <FolderPlus className="h-3.5 w-3.5 text-amber-600 shrink-0" aria-hidden="true" />
             <span>Folder Baru</span>
           </button>
 
@@ -223,9 +223,9 @@ export function Sidebar({
               onNewNoteClick();
               onCloseMobile();
             }}
-            className="h-9 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 backdrop-blur px-2.5 text-xs font-semibold text-white hover:bg-white/20 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 transition-colors whitespace-nowrap"
+            className="h-9 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/80 bg-white/60 backdrop-blur px-2.5 text-xs font-semibold text-slate-800 shadow-sm shadow-violet-300/30 hover:bg-white/90 hover:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 transition-colors whitespace-nowrap"
           >
-            <FilePlus2 className="h-3.5 w-3.5 text-sky-300 shrink-0" aria-hidden="true" />
+            <FilePlus2 className="h-3.5 w-3.5 text-sky-600 shrink-0" aria-hidden="true" />
             <span>Catatan</span>
           </button>
         </div>
@@ -245,13 +245,13 @@ export function Sidebar({
             }}
             className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
               dragOverFolderId === 'root'
-                ? 'bg-amber-400/25 text-white ring-1 ring-amber-300'
+                ? 'bg-amber-200/80 text-amber-950 ring-1 ring-amber-300'
                 : navSection === 'all' && currentFolderId === null
-                  ? 'bg-white/15 text-white shadow-inner shadow-white/10 ring-1 ring-white/20'
-                  : 'text-indigo-100 hover:bg-white/10 hover:text-white'
+                  ? 'bg-white/85 text-violet-900 font-semibold shadow-md shadow-violet-300/40 ring-1 ring-white'
+                  : 'text-slate-700 hover:bg-white/60 hover:text-slate-900'
             }`}
           >
-            <HardDrive className="h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
+            <HardDrive className="h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />
             <span className="truncate">Penyimpanan Saya</span>
           </button>
 
@@ -263,11 +263,11 @@ export function Sidebar({
             }}
             className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
               navSection === 'recent'
-                ? 'bg-white/15 text-white shadow-inner shadow-white/10 ring-1 ring-white/20'
-                : 'text-indigo-100 hover:bg-white/10 hover:text-white'
+                ? 'bg-white/85 text-violet-900 font-semibold shadow-md shadow-violet-300/40 ring-1 ring-white'
+                : 'text-slate-700 hover:bg-white/60 hover:text-slate-900'
             }`}
           >
-            <Clock className="h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+            <Clock className="h-4 w-4 shrink-0 text-cyan-600" aria-hidden="true" />
             <span className="truncate">Terbaru</span>
           </button>
 
@@ -279,11 +279,11 @@ export function Sidebar({
             }}
             className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
               navSection === 'starred'
-                ? 'bg-white/15 text-white shadow-inner shadow-white/10 ring-1 ring-white/20'
-                : 'text-indigo-100 hover:bg-white/10 hover:text-white'
+                ? 'bg-white/85 text-violet-900 font-semibold shadow-md shadow-violet-300/40 ring-1 ring-white'
+                : 'text-slate-700 hover:bg-white/60 hover:text-slate-900'
             }`}
           >
-            <Star className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+            <Star className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
             <span className="truncate">Berbintang</span>
           </button>
 
@@ -295,24 +295,24 @@ export function Sidebar({
             }}
             className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
               navSection === 'trash'
-                ? 'bg-white/15 text-white shadow-inner shadow-white/10 ring-1 ring-white/20'
-                : 'text-indigo-100 hover:bg-white/10 hover:text-white'
+                ? 'bg-white/85 text-violet-900 font-semibold shadow-md shadow-violet-300/40 ring-1 ring-white'
+                : 'text-slate-700 hover:bg-white/60 hover:text-slate-900'
             }`}
           >
             <span className="flex items-center gap-2.5 min-w-0">
-              <Trash2 className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+              <Trash2 className="h-4 w-4 shrink-0 text-rose-500" aria-hidden="true" />
               <span className="truncate">Sampah</span>
             </span>
             {trashCount > 0 && (
-              <span className="font-mono text-xs tabular-nums text-white bg-rose-500/80 rounded-full px-1.5 py-0.5">{trashCount}</span>
+              <span className="font-mono text-xs tabular-nums text-rose-800 bg-rose-200/90 rounded-full px-1.5 py-0.5">{trashCount}</span>
             )}
           </button>
         </div>
 
         {/* Hierarchical Folder Tree */}
-        <div className="pt-3 border-t border-white/10">
+        <div className="pt-3 border-t border-white/70">
           <div className="flex items-center justify-between px-3 mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-indigo-200">Struktur Folder</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-violet-700">Struktur Folder</span>
             <button
               type="button"
               onClick={() => {
@@ -320,7 +320,7 @@ export function Sidebar({
                 onCloseMobile();
               }}
               aria-label="Buat folder baru dari sidebar"
-              className="h-6 w-6 flex items-center justify-center rounded text-indigo-200 hover:text-amber-300 hover:bg-white/10"
+              className="h-6 w-6 flex items-center justify-center rounded text-slate-500 hover:text-violet-700 hover:bg-white/70"
             >
               <FolderPlus className="h-3.5 w-3.5" />
             </button>
@@ -328,7 +328,7 @@ export function Sidebar({
           {folderTree.length > 0 ? (
             <div className="space-y-0.5">{renderTreeNodes(folderTree)}</div>
           ) : (
-            <p className="px-3 text-xs text-indigo-300">Belum ada folder.</p>
+            <p className="px-3 text-xs text-slate-500">Belum ada folder.</p>
           )}
         </div>
       </nav>
@@ -341,21 +341,21 @@ export function Sidebar({
           onCloseMobile();
         }}
         aria-label="Detail penyimpanan internal PC"
-        className="w-full text-left px-4 py-3.5 border-t border-white/10 bg-white/5 hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300 shrink-0"
+        className="w-full text-left px-4 py-3.5 border-t border-white/70 bg-white/40 hover:bg-white/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-400 shrink-0"
       >
         <div className="flex items-center justify-between text-xs mb-1.5">
-          <span className="font-medium text-white">Storage Internal PC</span>
-          <span className="font-mono tabular-nums text-amber-200">
+          <span className="font-medium text-slate-800">Storage Internal PC</span>
+          <span className="font-mono tabular-nums text-amber-700">
             {storage ? formatBytes(storage.usedBytes) : '0 B'}
           </span>
         </div>
-        <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">
+        <div className="h-2 w-full rounded-full bg-white/80 overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-sky-400 via-violet-400 to-fuchsia-400 transition-all duration-200"
+            className="h-full rounded-full bg-gradient-to-r from-sky-300 via-violet-300 to-pink-300 transition-all duration-200"
             style={{ width: `${usedPct}%` }}
           />
         </div>
-        <div className="mt-2 space-y-0.5 text-[11px] text-indigo-200">
+        <div className="mt-2 space-y-0.5 text-[11px] text-slate-600">
           <p className="font-mono tabular-nums truncate" title={storage?.storageRootDisplay}>
             {storage ? storage.userVaultDisplay : 'storage_data/vault'}
           </p>
@@ -368,7 +368,7 @@ export function Sidebar({
       </button>
 
       {/* User Account Footer */}
-      <div className="px-4 py-3 border-t border-white/10 flex items-center justify-between gap-2.5 shrink-0">
+      <div className="px-4 py-3 border-t border-white/70 flex items-center justify-between gap-2.5 shrink-0">
         <button
           type="button"
           onClick={() => {
@@ -376,7 +376,7 @@ export function Sidebar({
             onCloseMobile();
           }}
           aria-label="Pengaturan profil dan keamanan akun"
-          className="flex items-center gap-2.5 min-w-0 flex-1 text-left rounded-lg hover:bg-white/10 p-1 -m-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+          className="flex items-center gap-2.5 min-w-0 flex-1 text-left rounded-lg hover:bg-white/60 p-1 -m-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
         >
           {user.avatarUrl && !avatarFailed ? (
             <img
@@ -384,16 +384,16 @@ export function Sidebar({
               alt={`Foto profil ${user.name}`}
               referrerPolicy="no-referrer"
               onError={() => setAvatarFailed(true)}
-              className="h-9 w-9 rounded-full object-cover border-2 border-fuchsia-300/70 shrink-0"
+              className="h-9 w-9 rounded-full object-cover border-2 border-white shadow-md shadow-pink-300/50 shrink-0"
             />
           ) : (
-            <div className="h-9 w-9 rounded-full bg-gradient-to-br from-amber-400 to-pink-500 text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-md shadow-pink-950/30">
+            <div className="h-9 w-9 rounded-full bg-gradient-to-br from-amber-200 to-pink-300 text-amber-950 text-xs font-bold flex items-center justify-center shrink-0 shadow-md shadow-pink-300/50">
               {initials}
             </div>
           )}
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-white truncate">{user.name}</p>
-            <p className="text-xs text-indigo-200 truncate">{user.email}</p>
+            <p className="text-sm font-semibold text-slate-900 truncate">{user.name}</p>
+            <p className="text-xs text-slate-600 truncate">{user.email}</p>
           </div>
         </button>
         <button
@@ -401,7 +401,7 @@ export function Sidebar({
           onClick={onLogout}
           aria-label="Keluar dari akun"
           title="Keluar"
-          className="h-9 w-9 flex items-center justify-center rounded-lg text-indigo-200 hover:bg-rose-500/20 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 shrink-0 transition-colors"
+          className="h-9 w-9 flex items-center justify-center rounded-lg text-slate-600 hover:bg-rose-100 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 shrink-0 transition-colors"
         >
           <LogOut className="h-4 w-4" />
         </button>
@@ -420,7 +420,7 @@ export function Sidebar({
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-40 flex">
           <div
-            className="fixed inset-0 bg-indigo-950/50 backdrop-blur-sm"
+            className="fixed inset-0 bg-violet-300/40 backdrop-blur-sm"
             onClick={onCloseMobile}
             aria-hidden="true"
           />

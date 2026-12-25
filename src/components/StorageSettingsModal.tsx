@@ -284,7 +284,7 @@ export function StorageSettingsModal({
                     type="button"
                     disabled={syncing}
                     onClick={handleSync}
-                    className="h-9 px-3.5 inline-flex items-center justify-center gap-1.5 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-xs font-semibold text-white hover:brightness-110 disabled:opacity-60 whitespace-nowrap shrink-0"
+                    className="h-9 px-3.5 inline-flex items-center justify-center gap-1.5 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-xs font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60 whitespace-nowrap shrink-0"
                   >
                     <RefreshCw className={`h-3.5 w-3.5 ${syncing ? 'animate-spin' : ''}`} aria-hidden="true" />
                     <span>{syncing ? 'Menyinkronkan...' : 'Sinkronkan Disk'}</span>
@@ -415,7 +415,7 @@ export function StorageSettingsModal({
                   <button
                     type="submit"
                     disabled={savingPassword}
-                    className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-xs font-semibold text-white hover:brightness-110 disabled:opacity-60"
+                    className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-xs font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60"
                   >
                     {savingPassword ? 'Memperbarui...' : 'Perbarui Kata Sandi'}
                   </button>

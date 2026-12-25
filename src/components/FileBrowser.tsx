@@ -60,27 +60,31 @@ interface FileBrowserProps {
 }
 
 const FOLDER_COLOR_CLASS: Record<string, string> = {
-  blue: 'text-blue-600 fill-blue-50',
-  slate: 'text-slate-600 fill-slate-100',
-  emerald: 'text-emerald-600 fill-emerald-50',
-  amber: 'text-amber-500 fill-amber-50',
-  rose: 'text-rose-500 fill-rose-50',
+  blue: 'text-blue-600 fill-blue-100',
+  slate: 'text-violet-600 fill-violet-100',
+  emerald: 'text-emerald-600 fill-emerald-100',
+  amber: 'text-amber-500 fill-amber-100',
+  rose: 'text-rose-500 fill-rose-100',
+  violet: 'text-violet-600 fill-violet-100',
+  cyan: 'text-cyan-600 fill-cyan-100',
+  fuchsia: 'text-fuchsia-600 fill-fuchsia-100',
+  orange: 'text-orange-500 fill-orange-100',
 };
 
 function FileTypeIcon({ file, className = 'h-5 w-5' }: { file: FileItem; className?: string }) {
   const category = getFileCategory(file.mimeType, file.name);
   if (category === 'image') return <ImageIcon className={`${className} text-emerald-600`} aria-hidden="true" />;
-  if (category === 'media') return <Film className={`${className} text-amber-600`} aria-hidden="true" />;
-  if (category === 'archive') return <Archive className={`${className} text-slate-600`} aria-hidden="true" />;
-  if (category === 'document') return <FileText className={`${className} text-blue-600`} aria-hidden="true" />;
-  return <FileIcon className={`${className} text-slate-500`} aria-hidden="true" />;
+  if (category === 'media') return <Film className={`${className} text-fuchsia-600`} aria-hidden="true" />;
+  if (category === 'archive') return <Archive className={`${className} text-orange-500`} aria-hidden="true" />;
+  if (category === 'document') return <FileText className={`${className} text-violet-600`} aria-hidden="true" />;
+  return <FileIcon className={`${className} text-sky-600`} aria-hidden="true" />;
 }
 
 function ImageThumbnail({ file }: { file: FileItem }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
-      <div className="h-full w-full flex flex-col items-center justify-center bg-slate-100 text-slate-400">
+      <div className="h-full w-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-50 text-emerald-500">
         <ImageIcon className="h-7 w-7 mb-1" aria-hidden="true" />
         <span className="text-[11px] font-medium text-slate-500">Gambar</span>
       </div>
@@ -197,7 +201,7 @@ export function FileBrowser({
         {[1, 2, 3, 4, 5].map((row) => (
           <div
             key={row}
-            className="h-12 rounded-lg border border-slate-200 bg-white px-4 flex items-center justify-between animate-pulse"
+            className="h-12 rounded-2xl border border-violet-100 bg-white/80 backdrop-blur px-4 flex items-center justify-between animate-pulse"
           >
             <div className="flex items-center gap-3">
               <div className="h-5 w-5 rounded bg-slate-200" />
@@ -218,11 +222,11 @@ export function FileBrowser({
         onDragOver={handleContainerDragOver}
         onDragLeave={() => setExternalDragActive(false)}
         onDrop={handleContainerDrop}
-        className={`rounded-xl border border-dashed bg-white px-6 py-16 text-center transition-colors ${
+        className={`rounded-3xl border-2 border-dashed bg-white/75 backdrop-blur px-6 py-16 text-center shadow-xl shadow-violet-600/10 transition-colors ${
           externalDragActive ? 'border-blue-500 bg-blue-50/50' : 'border-slate-300'
         }`}
       >
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-500 mb-4">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl brand-gradient text-white shadow-lg shadow-violet-600/30 mb-4">
           {isTrash ? <Trash2 className="h-6 w-6" /> : <Folder className="h-6 w-6" />}
         </div>
         <h2 className="font-display text-base font-semibold text-slate-900">
@@ -258,7 +262,7 @@ export function FileBrowser({
               <button
                 type="button"
                 onClick={onUploadClick}
-                className="h-10 inline-flex items-center gap-2 px-4 rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700"
+                className="h-10 inline-flex items-center gap-2 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-sm font-semibold text-white hover:brightness-110"
               >
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 <span>Unggah File Pertama</span>
@@ -268,7 +272,7 @@ export function FileBrowser({
                 onClick={onNewFolderClick}
                 className="h-10 inline-flex items-center gap-2 px-4 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-800 hover:bg-slate-50"
               >
-                <FolderPlus className="h-4 w-4 text-blue-600" aria-hidden="true" />
+                <FolderPlus className="h-4 w-4 text-violet-600" aria-hidden="true" />
                 <span>Buat Folder Baru</span>
               </button>
             </>
@@ -289,9 +293,9 @@ export function FileBrowser({
     >
       {/* External OS File Drop Overlay */}
       {externalDragActive && (
-        <div className="fixed inset-0 z-30 pointer-events-none flex items-center justify-center bg-blue-950/20 backdrop-blur-[1px]">
-          <div className="rounded-xl border-2 border-dashed border-blue-600 bg-white px-10 py-8 text-center shadow-xl">
-            <Upload className="mx-auto h-8 w-8 text-blue-600 mb-3" />
+        <div className="fixed inset-0 z-30 pointer-events-none flex items-center justify-center bg-violet-950/25 backdrop-blur-[2px]">
+          <div className="rounded-3xl border-2 border-dashed border-fuchsia-500 bg-white/95 px-10 py-8 text-center shadow-2xl shadow-fuchsia-600/25">
+            <Upload className="mx-auto h-8 w-8 text-fuchsia-600 mb-3" />
             <p className="font-display text-base font-semibold text-slate-900">
               Lepaskan berkas untuk mengunggah ke folder ini
             </p>
@@ -304,15 +308,15 @@ export function FileBrowser({
 
       {/* Multi-Select Bulk Action Bar */}
       {selectedFiles.length > 0 && !isTrash && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50/90 px-4 py-2.5">
-          <span className="text-sm font-medium text-blue-900 tabular-nums">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-200 brand-gradient-soft px-4 py-2.5 shadow-md shadow-violet-600/10">
+          <span className="text-sm font-semibold text-violet-900 tabular-nums">
             {selectedFiles.length} file dipilih
           </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => onMoveFiles(selectedFiles)}
-              className="h-8 inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 text-xs font-semibold text-white hover:bg-blue-700 whitespace-nowrap"
+              className="h-8 inline-flex items-center gap-1.5 rounded-md brand-gradient shadow-md shadow-violet-600/25 px-3 text-xs font-semibold text-white hover:brightness-110 whitespace-nowrap"
             >
               <FolderInput className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Pindahkan Terpilih</span>
@@ -341,7 +345,7 @@ export function FileBrowser({
         <div className="space-y-6">
           {folders.length > 0 && (
             <section aria-label="Daftar folder">
-              <h2 className="text-xs font-semibold text-slate-500 mb-3">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-3">
                 Folder ({folders.length})
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
@@ -359,7 +363,7 @@ export function FileBrowser({
                       onDragOver={(e) => handleFolderDragOver(e, folder.id)}
                       onDragLeave={() => setDragOverFolderId((cur) => (cur === folder.id ? null : cur))}
                       onDrop={(e) => handleFolderDrop(e, folder.id)}
-                      className={`group rounded-xl border bg-white p-3.5 transition-all ${
+                      className={`group colorful-card rounded-2xl border bg-white/90 backdrop-blur p-3.5 transition-all duration-200 hover:-translate-y-0.5 ${
                         isDropTarget
                           ? 'border-blue-500 bg-blue-50/60 ring-2 ring-blue-500/20'
                           : 'border-slate-200 hover:border-slate-300'
@@ -370,7 +374,7 @@ export function FileBrowser({
                           type="button"
                           onClick={() => !isTrash && onOpenFolder(folder.id)}
                           disabled={isTrash}
-                          className="flex-1 min-w-0 flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+                          className="flex-1 min-w-0 flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
                         >
                           <Folder className={`h-8 w-8 shrink-0 ${colorClass}`} aria-hidden="true" />
                           <div className="min-w-0">
@@ -391,7 +395,7 @@ export function FileBrowser({
                               type="button"
                               onClick={() => onRestoreFolder(folder)}
                               aria-label={`Pulihkan folder ${folder.name}`}
-                              className="h-7 px-2 inline-flex items-center gap-1 rounded text-xs font-medium text-blue-700 hover:bg-blue-50"
+                              className="h-7 px-2 inline-flex items-center gap-1 rounded text-xs font-medium text-violet-700 hover:bg-violet-50"
                             >
                               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>Pulihkan</span>
@@ -422,7 +426,7 @@ export function FileBrowser({
                               onClick={() => onMoveFolder(folder)}
                               aria-label={`Pindahkan folder ${folder.name}`}
                               title="Pindahkan folder"
-                              className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-blue-600"
+                              className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-violet-600"
                             >
                               <FolderInput className="h-3.5 w-3.5" />
                             </button>
@@ -447,7 +451,7 @@ export function FileBrowser({
 
           {files.length > 0 && (
             <section aria-label="Daftar berkas">
-              <h2 className="text-xs font-semibold text-slate-500 mb-3">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-3">
                 Berkas ({files.length})
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
@@ -460,7 +464,7 @@ export function FileBrowser({
                       key={file.id}
                       draggable={!isTrash}
                       onDragStart={(e) => startInternalDrag(e, 'file', file.id)}
-                      className={`group rounded-xl border bg-white overflow-hidden transition-colors ${
+                      className={`group colorful-card rounded-2xl border bg-white/90 backdrop-blur overflow-hidden transition-all duration-200 hover:-translate-y-0.5 ${
                         isSelected
                           ? 'border-blue-500 ring-2 ring-blue-500/15'
                           : 'border-slate-200 hover:border-slate-300'
@@ -471,12 +475,12 @@ export function FileBrowser({
                         type="button"
                         onClick={() => onPreviewFile(file)}
                         aria-label={`Pratinjau file ${file.name}`}
-                        className="block w-full h-36 bg-slate-50 border-b border-slate-100 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
+                        className="block w-full h-36 bg-gradient-to-br from-sky-50 via-violet-50 to-pink-50 border-b border-violet-100 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500"
                       >
                         {isImage ? (
                           <ImageThumbnail file={file} />
                         ) : (
-                          <div className="h-full w-full flex flex-col items-center justify-center gap-2 text-slate-400">
+                          <div className="h-full w-full flex flex-col items-center justify-center gap-2 text-violet-400">
                             <FileTypeIcon file={file} className="h-9 w-9" />
                             <span className="font-mono text-[11px] uppercase text-slate-500">
                               {file.name.includes('.') ? file.name.split('.').pop() : 'FILE'}
@@ -493,10 +497,10 @@ export function FileBrowser({
                               type="button"
                               onClick={() => onToggleSelectFile(file.id)}
                               aria-label={isSelected ? `Batal pilih ${file.name}` : `Pilih ${file.name}`}
-                              className="mt-0.5 text-slate-400 hover:text-blue-600 shrink-0"
+                              className="mt-0.5 text-slate-400 hover:text-violet-600 shrink-0"
                             >
                               {isSelected ? (
-                                <CheckSquare className="h-4 w-4 text-blue-600" />
+                                <CheckSquare className="h-4 w-4 text-violet-600" />
                               ) : (
                                 <Square className="h-4 w-4" />
                               )}
@@ -506,7 +510,7 @@ export function FileBrowser({
                             <button
                               type="button"
                               onClick={() => onPreviewFile(file)}
-                              className="text-sm font-semibold text-slate-900 truncate block w-full text-left hover:text-blue-700"
+                              className="text-sm font-semibold text-slate-900 truncate block w-full text-left hover:text-violet-700"
                             >
                               {file.name}
                             </button>
@@ -527,7 +531,7 @@ export function FileBrowser({
                                 type="button"
                                 onClick={() => onRestoreFile(file)}
                                 aria-label={`Pulihkan file ${file.name}`}
-                                className="h-7 px-2 inline-flex items-center gap-1 rounded text-xs font-medium text-blue-700 hover:bg-blue-50"
+                                className="h-7 px-2 inline-flex items-center gap-1 rounded text-xs font-medium text-violet-700 hover:bg-violet-50"
                               >
                                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Pulihkan</span>
@@ -560,7 +564,7 @@ export function FileBrowser({
                                   onClick={() => onMoveFiles([file])}
                                   aria-label={`Pindahkan file ${file.name}`}
                                   title="Pindahkan ke folder lain"
-                                  className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-blue-600"
+                                  className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-violet-600"
                                 >
                                   <FolderInput className="h-3.5 w-3.5" />
                                 </button>
@@ -605,11 +609,11 @@ export function FileBrowser({
         </div>
       ) : (
         /* ==================== LIST / TABLE VIEW ==================== */
-        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+        <div className="colorful-card rounded-2xl border border-violet-100 bg-white/90 backdrop-blur overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-500">
+                <tr className="border-b border-violet-100 brand-gradient-soft text-xs font-bold uppercase tracking-wide text-violet-800">
                   <th className="py-2.5 pl-4 pr-3 w-10">
                     {!isTrash && files.length > 0 ? (
                       <button
@@ -620,10 +624,10 @@ export function FileBrowser({
                             ? 'Batal pilih semua file'
                             : 'Pilih semua file'
                         }
-                        className="flex items-center justify-center text-slate-400 hover:text-blue-600"
+                        className="flex items-center justify-center text-slate-400 hover:text-violet-600"
                       >
                         {files.every((f) => selectedFileIds.has(f.id)) ? (
-                          <CheckSquare className="h-4 w-4 text-blue-600" />
+                          <CheckSquare className="h-4 w-4 text-violet-600" />
                         ) : (
                           <Square className="h-4 w-4" />
                         )}
@@ -667,7 +671,7 @@ export function FileBrowser({
                           type="button"
                           onClick={() => !isTrash && onOpenFolder(folder.id)}
                           disabled={isTrash}
-                          className="flex items-center gap-3 text-left font-medium text-slate-900 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+                          className="flex items-center gap-3 text-left font-medium text-slate-900 hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
                         >
                           <Folder className={`h-5 w-5 shrink-0 ${colorClass}`} aria-hidden="true" />
                           <span className="truncate max-w-[220px] sm:max-w-[320px]">{folder.name}</span>
@@ -690,7 +694,7 @@ export function FileBrowser({
                                 type="button"
                                 onClick={() => onRestoreFolder(folder)}
                                 aria-label={`Pulihkan folder ${folder.name}`}
-                                className="h-8 px-2.5 inline-flex items-center gap-1 rounded-md text-xs font-medium text-blue-700 hover:bg-blue-50 whitespace-nowrap"
+                                className="h-8 px-2.5 inline-flex items-center gap-1 rounded-md text-xs font-medium text-violet-700 hover:bg-violet-50 whitespace-nowrap"
                               >
                                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Pulihkan</span>
@@ -720,7 +724,7 @@ export function FileBrowser({
                                 onClick={() => onMoveFolder(folder)}
                                 aria-label={`Pindahkan folder ${folder.name}`}
                                 title="Pindahkan folder"
-                                className="h-8 w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-200/70 hover:text-blue-600"
+                                className="h-8 w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-200/70 hover:text-violet-600"
                               >
                                 <FolderInput className="h-3.5 w-3.5" />
                               </button>
@@ -760,10 +764,10 @@ export function FileBrowser({
                             type="button"
                             onClick={() => onToggleSelectFile(file.id)}
                             aria-label={isSelected ? `Batal pilih ${file.name}` : `Pilih ${file.name}`}
-                            className="flex items-center justify-center text-slate-400 hover:text-blue-600"
+                            className="flex items-center justify-center text-slate-400 hover:text-violet-600"
                           >
                             {isSelected ? (
-                              <CheckSquare className="h-4 w-4 text-blue-600" />
+                              <CheckSquare className="h-4 w-4 text-violet-600" />
                             ) : (
                               <Square className="h-4 w-4" />
                             )}
@@ -776,7 +780,7 @@ export function FileBrowser({
                           <button
                             type="button"
                             onClick={() => onPreviewFile(file)}
-                            className="font-medium text-slate-900 hover:text-blue-700 truncate max-w-[200px] sm:max-w-[300px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+                            className="font-medium text-slate-900 hover:text-violet-700 truncate max-w-[200px] sm:max-w-[300px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
                           >
                             {file.name}
                           </button>
@@ -787,7 +791,7 @@ export function FileBrowser({
                           <button
                             type="button"
                             onClick={() => onOpenFolder(file.folderId)}
-                            className="hover:text-blue-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+                            className="hover:text-violet-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
                           >
                             {file.folderId ? folderNameMap.get(file.folderId) ?? 'Folder' : 'Penyimpanan Saya'}
                           </button>
@@ -809,7 +813,7 @@ export function FileBrowser({
                                 type="button"
                                 onClick={() => onRestoreFile(file)}
                                 aria-label={`Pulihkan file ${file.name}`}
-                                className="h-8 px-2.5 inline-flex items-center gap-1 rounded-md text-xs font-medium text-blue-700 hover:bg-blue-50 whitespace-nowrap"
+                                className="h-8 px-2.5 inline-flex items-center gap-1 rounded-md text-xs font-medium text-violet-700 hover:bg-violet-50 whitespace-nowrap"
                               >
                                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Pulihkan</span>
@@ -841,7 +845,7 @@ export function FileBrowser({
                                 onClick={() => onMoveFiles([file])}
                                 aria-label={`Pindahkan file ${file.name}`}
                                 title="Pindahkan ke folder lain"
-                                className="h-8 w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-200/70 hover:text-blue-600"
+                                className="h-8 w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-200/70 hover:text-violet-600"
                               >
                                 <FolderInput className="h-3.5 w-3.5" />
                               </button>

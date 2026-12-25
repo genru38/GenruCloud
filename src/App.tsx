@@ -481,9 +481,9 @@ export default function App() {
 
   if (authChecking) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center space-y-2">
-          <div className="mx-auto h-8 w-8 rounded-full border-2 border-slate-200 border-t-blue-600 animate-spin" />
+          <div className="mx-auto h-8 w-8 rounded-full border-2 border-violet-200 border-t-fuchsia-500 animate-spin" />
           <p className="text-sm text-slate-500">Memeriksa sesi penyimpanan...</p>
         </div>
       </div>
@@ -500,7 +500,7 @@ export default function App() {
     : 'Penyimpanan Saya';
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen flex">
       {/* Hidden native file input for uploads */}
       <input
         ref={fileInputRef}
@@ -558,22 +558,22 @@ export default function App() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari file atau folder..."
-              className="w-full h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+              className="w-full h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
             />
           </div>
 
           {/* Upload Progress Banner */}
           {uploadProgress !== null && (
-            <div className="rounded-lg border border-blue-200 bg-white px-4 py-3 flex items-center gap-4">
-              <Upload className="h-4 w-4 text-blue-600 shrink-0" aria-hidden="true" />
+            <div className="rounded-2xl border border-violet-200/80 bg-white/85 backdrop-blur px-4 py-3 flex items-center gap-4 shadow-lg shadow-violet-600/10">
+              <Upload className="h-4 w-4 text-fuchsia-600 shrink-0" aria-hidden="true" />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between text-xs mb-1">
                   <span className="font-medium text-slate-800">Menyimpan ke storage internal PC...</span>
-                  <span className="font-mono tabular-nums text-blue-700">{uploadProgress}%</span>
+                  <span className="font-mono tabular-nums text-violet-700">{uploadProgress}%</span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-violet-100 overflow-hidden">
                   <div
-                    className="h-full bg-blue-600 transition-all duration-150"
+                    className="h-full brand-gradient shadow-md shadow-violet-600/25 transition-all duration-150"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -584,7 +584,7 @@ export default function App() {
           {/* Workspace Heading & Primary Folder Toolbar */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="min-w-0">
-              <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 truncate">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 truncate">
                 {searchQuery
                   ? `Hasil Pencarian`
                   : navSection === 'all'
@@ -635,15 +635,15 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setShowCreateFolder(true)}
-                    className="h-9 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap"
+                    className="h-9 inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-white/85 backdrop-blur px-3.5 text-xs font-semibold text-violet-800 shadow-sm shadow-violet-600/10 hover:bg-violet-50 hover:border-violet-300 whitespace-nowrap"
                   >
-                    <FolderPlus className="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
+                    <FolderPlus className="h-3.5 w-3.5 text-violet-600" aria-hidden="true" />
                     <span>Folder Baru</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="lg:hidden h-9 inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 text-xs font-semibold text-white hover:bg-blue-700 whitespace-nowrap"
+                    className="lg:hidden h-9 inline-flex items-center gap-1.5 rounded-xl brand-gradient shadow-md shadow-violet-600/25 px-3.5 text-xs font-semibold text-white hover:brightness-110 whitespace-nowrap"
                   >
                     <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Unggah File</span>
@@ -657,7 +657,7 @@ export default function App() {
           {navSection !== 'trash' && (
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div
-                className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg overflow-x-auto"
+                className="flex items-center gap-1 p-1 brand-gradient-soft border border-white/70 shadow-sm shadow-violet-600/10 rounded-xl overflow-x-auto"
                 role="tablist"
                 aria-label="Filter kategori berkas"
               >
@@ -670,8 +670,8 @@ export default function App() {
                     onClick={() => setCategory(tab.id)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                       category === tab.id
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'brand-gradient text-white shadow-md shadow-violet-600/25'
+                        : 'text-slate-700 hover:text-violet-800 hover:bg-white/70'
                     }`}
                   >
                     {tab.label}
@@ -687,7 +687,7 @@ export default function App() {
                   id="sort-select"
                   value={sortKey}
                   onChange={(e) => setSortKey(e.target.value as SortKey)}
-                  className="h-8 rounded-lg border border-slate-200 bg-white pl-3 pr-8 text-xs font-medium text-slate-700 focus:border-blue-600 focus:outline-none"
+                  className="h-8 rounded-xl border border-violet-200 bg-white/85 backdrop-blur shadow-sm shadow-violet-600/10 pl-3 pr-8 text-xs font-medium text-slate-700 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                 >
                   <option value="updated_desc">Terbaru Diubah</option>
                   <option value="name_asc">Nama A–Z</option>

@@ -5,10 +5,14 @@ import { buildFolderTree, canMoveFolder, countFolderContents } from '../utils/cl
 
 const FOLDER_COLORS = [
   { id: 'blue', label: 'Biru', swatch: 'bg-blue-600' },
-  { id: 'slate', label: 'Abu-abu', swatch: 'bg-slate-600' },
+  { id: 'violet', label: 'Ungu', swatch: 'bg-violet-600' },
+  { id: 'cyan', label: 'Sian', swatch: 'bg-cyan-500' },
   { id: 'emerald', label: 'Hijau', swatch: 'bg-emerald-600' },
   { id: 'amber', label: 'Kuning', swatch: 'bg-amber-500' },
+  { id: 'orange', label: 'Oranye', swatch: 'bg-orange-500' },
   { id: 'rose', label: 'Merah Muda', swatch: 'bg-rose-500' },
+  { id: 'fuchsia', label: 'Fuchsia', swatch: 'bg-fuchsia-500' },
+  { id: 'slate', label: 'Ungu Lembut', swatch: 'bg-violet-400' },
 ];
 
 interface ModalFrameProps {
@@ -29,12 +33,12 @@ function ModalFrame({ title, subtitle, onClose, children }: ModalFrameProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-indigo-950/50 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      <div className="w-full max-w-md rounded-xl bg-white border border-slate-200 shadow-xl overflow-hidden">
+      <div className="w-full max-w-md rounded-3xl bg-white border border-violet-100 shadow-2xl shadow-violet-950/25 overflow-hidden">
         <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-slate-100">
           <div className="min-w-0">
             <h2 id="modal-title" className="font-display text-base font-semibold text-slate-900">
@@ -146,7 +150,7 @@ export function CreateFolderModal({ parentName, onClose, onSubmit }: CreateFolde
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60"
           >
             {saving ? 'Menyimpan...' : 'Buat Folder'}
           </button>
@@ -248,7 +252,7 @@ export function RenameModal({ itemType, currentName, currentColor = 'blue', onCl
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60"
           >
             {saving ? 'Menyimpan...' : 'Simpan Nama'}
           </button>
@@ -394,7 +398,7 @@ export function MoveItemModal({ target, allFolders, onClose, onConfirmMove }: Mo
             type="button"
             disabled={!canConfirm || moving}
             onClick={handleConfirm}
-            className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-50"
           >
             <FolderInput className="h-4 w-4" aria-hidden="true" />
             <span>{moving ? 'Memindahkan...' : 'Pindahkan ke Sini'}</span>
@@ -596,7 +600,7 @@ export function QuickNoteModal({ parentName, onClose, onSubmit }: QuickNoteModal
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-600/25 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60"
           >
             {saving ? 'Menyimpan...' : 'Simpan Dokumen'}
           </button>

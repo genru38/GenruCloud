@@ -93,6 +93,3 @@
     scroll-behavior: auto !important;
   }
 }
-
-/* Keep legacy login actions readable while the auth screen is unchanged. */
-.brand-gradient.text-indigo-950 { color: #fff; }

@@ -117,11 +117,9 @@ export default function App() {
     }
   }, [showToast]);
 
-  // Initial session check (and optional ?autostart=1 for instant demo testing)
+  // Restore only a previously authenticated session.
   useEffect(() => {
     let active = true;
-    const params = new URLSearchParams(window.location.search);
-    const shouldAutostart = params.get('autostart') === '1';
 
     async function bootstrapAuth() {
       try {
@@ -129,9 +127,6 @@ export default function App() {
         if (existingToken) {
           const { user: verified } = await cloudApi.getMe();
           if (active) setUser(verified);
-        } else if (shouldAutostart) {
-          const { user: demoUser } = await cloudApi.login('nadia@awanku.id', 'awanku2026');
-          if (active) setUser(demoUser);
         }
       } catch {
         saveToken(null);

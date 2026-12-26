@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const root = process.env.STORAGE_ROOT;
+if (!root) throw new Error('Set disposable STORAGE_ROOT');
+const uid = 'usr-legacy-test';
+const now = '2026-01-01T00:00:00.000Z';
+const salt = crypto.randomBytes(16).toString('hex');
+const password = 'fixture-only-password';
+const user = {id:uid,name:'Legacy Test',email:'legacy@example.invalid',avatarUrl:null,createdAt:now,passwordHash:crypto.scryptSync(password,salt,64).toString('hex'),passwordSalt:salt};
+const session = {token:'fixture-only-token',userId:uid,createdAt:now};
+const folder = {id:'fld-legacy-test',userId:uid,name:'Old Folder',parentId:null,color:'blue',createdAt:now,updatedAt:now,trashedAt:null};
+const file = {id:'fil-legacy-test',userId:uid,name:'test.txt',folderId:folder.id,mimeType:'text/plain',size:11,relativeDiskPath:'Old Folder/test.txt',starred:true,createdAt:now,updatedAt:now,trashedAt:null};
+fs.mkdirSync(path.join(root,'vault',uid,folder.name),{recursive:true});
+fs.writeFileSync(path.join(root,'vault',uid,folder.name,file.name),'legacy data');
+fs.writeFileSync(path.join(root,'db.json'),JSON.stringify({users:[user],sessions:[session],folders:[folder],files:[file]}));

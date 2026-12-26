@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+const url=process.env.AWANKU_TEST_URL || 'http://127.0.0.1:3000';
+const headers={Authorization:'Bearer fixture-only-token'};
+const me=await fetch(url+'/api/auth/me',{headers});assert.equal(me.status,200);
+assert.equal((await me.json()).user.id,'usr-legacy-test');
+const login=await fetch(url+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'legacy@example.invalid',password:'fixture-only-password'})});
+assert.equal(login.status,200);assert.equal((await login.json()).user.id,'usr-legacy-test');
+const file=await fetch(url+'/api/files/fil-legacy-test/content',{headers});
+assert.equal(file.status,200);assert.equal(await file.text(),'legacy data');
+const ws=await fetch(url+'/api/workspace',{headers});assert.equal(ws.status,200);
+assert.equal((await ws.json()).files.find(x=>x.id==='fil-legacy-test').starred,true);
+console.log('Legacy Node scrypt password, session, metadata and on-disk file preserved');

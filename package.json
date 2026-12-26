@@ -9,7 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "start:rust": "cargo run --release --manifest-path backend-rust/Cargo.toml",
+    "dev:rust": "npm run build && cargo run --manifest-path backend-rust/Cargo.toml",
+    "test:rust": "cargo test --manifest-path backend-rust/Cargo.toml"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

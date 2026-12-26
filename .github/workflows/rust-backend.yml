@@ -1,0 +1,39 @@
+name: Rust backend validation
+on:
+  push:
+    branches: ['migration/awanku-rust']
+  pull_request:
+    branches: ['redesign/awanku-modern']
+permissions:
+  contents: read
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and test Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          cargo +stable build --manifest-path backend-rust/Cargo.toml
+          cargo +stable test --manifest-path backend-rust/Cargo.toml
+          cargo +stable clippy --manifest-path backend-rust/Cargo.toml --all-targets
+      - name: Rust HTTP contract and backwards compatibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          export STORAGE_ROOT="$(mktemp -d)"
+          export AWANKU_BIND=127.0.0.1:3000
+          node backend-rust/tests/legacy-fixture.mjs
+          backend-rust/target/debug/awanku-backend > "$RUNNER_TEMP/awanku-rust.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -rf "$STORAGE_ROOT"; cat "$RUNNER_TEMP/awanku-rust.log"' EXIT
+          for i in $(seq 1 50); do
+            if curl -s http://127.0.0.1:3000/api/auth/me >/dev/null; then break; fi
+            sleep 0.2
+          done
+          node backend-rust/tests/legacy-check.mjs
+          node backend-rust/tests/contract.mjs

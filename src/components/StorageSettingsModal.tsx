@@ -140,7 +140,7 @@ export function StorageSettingsModal({
       aria-modal="true"
       aria-labelledby="settings-modal-title"
     >
-      <div className="w-full max-w-xl rounded-xl bg-white border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-xl rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
         {/* Modal Header */}
         <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 shrink-0">
           <div>
@@ -284,7 +284,7 @@ export function StorageSettingsModal({
                     type="button"
                     disabled={syncing}
                     onClick={handleSync}
-                    className="h-9 px-3.5 inline-flex items-center justify-center gap-1.5 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-xs font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60 whitespace-nowrap shrink-0"
+                    className="h-9 px-3.5 inline-flex items-center justify-center gap-1.5 rounded-lg brand-gradient shadow-md shadow-slate-900/5 text-xs font-bold text-white hover:brightness-95 disabled:opacity-60 whitespace-nowrap shrink-0"
                   >
                     <RefreshCw className={`h-3.5 w-3.5 ${syncing ? 'animate-spin' : ''}`} aria-hidden="true" />
                     <span>{syncing ? 'Menyinkronkan...' : 'Sinkronkan Disk'}</span>
@@ -415,7 +415,7 @@ export function StorageSettingsModal({
                   <button
                     type="submit"
                     disabled={savingPassword}
-                    className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-xs font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60"
+                    className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-slate-900/5 text-xs font-bold text-white hover:brightness-95 disabled:opacity-60"
                   >
                     {savingPassword ? 'Memperbarui...' : 'Perbarui Kata Sandi'}
                   </button>

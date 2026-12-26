@@ -185,7 +185,7 @@ export function FilePreviewDrawer({
                           type="button"
                           disabled={savingContent}
                           onClick={handleSaveText}
-                          className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md brand-gradient shadow-md shadow-violet-300/50 text-xs font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60"
+                          className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md brand-gradient shadow-md shadow-slate-900/5 text-xs font-bold text-white hover:brightness-95 disabled:opacity-60"
                         >
                           <Save className="h-3 w-3" aria-hidden="true" />
                           <span>{savingContent ? 'Menyimpan...' : 'Simpan Perubahan'}</span>
@@ -239,7 +239,7 @@ export function FilePreviewDrawer({
               <a
                 href={cloudApi.getFileContentUrl(file.id, true)}
                 download={file.name}
-                className="h-9 inline-flex items-center justify-center gap-1.5 rounded-lg brand-gradient shadow-md shadow-violet-300/50 px-3 text-xs font-bold text-indigo-950 hover:brightness-105 whitespace-nowrap"
+                className="h-9 inline-flex items-center justify-center gap-1.5 rounded-lg brand-gradient shadow-md shadow-slate-900/5 px-3 text-xs font-bold text-white hover:brightness-95 whitespace-nowrap"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Unduh</span>

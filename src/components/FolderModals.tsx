@@ -38,7 +38,7 @@ function ModalFrame({ title, subtitle, onClose, children }: ModalFrameProps) {
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      <div className="w-full max-w-md rounded-3xl bg-white border border-violet-100 shadow-2xl shadow-violet-950/25 overflow-hidden">
+      <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-xl max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-slate-100">
           <div className="min-w-0">
             <h2 id="modal-title" className="font-display text-base font-semibold text-slate-900">
@@ -150,7 +150,7 @@ export function CreateFolderModal({ parentName, onClose, onSubmit }: CreateFolde
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-sm font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60"
+            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-slate-900/5 text-sm font-bold text-white hover:brightness-95 disabled:opacity-60"
           >
             {saving ? 'Menyimpan...' : 'Buat Folder'}
           </button>
@@ -252,7 +252,7 @@ export function RenameModal({ itemType, currentName, currentColor = 'blue', onCl
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-sm font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60"
+            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-slate-900/5 text-sm font-bold text-white hover:brightness-95 disabled:opacity-60"
           >
             {saving ? 'Menyimpan...' : 'Simpan Nama'}
           </button>
@@ -398,7 +398,7 @@ export function MoveItemModal({ target, allFolders, onClose, onConfirmMove }: Mo
             type="button"
             disabled={!canConfirm || moving}
             onClick={handleConfirm}
-            className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-sm font-bold text-indigo-950 hover:brightness-105 disabled:opacity-50"
+            className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg brand-gradient shadow-md shadow-slate-900/5 text-sm font-bold text-white hover:brightness-95 disabled:opacity-50"
           >
             <FolderInput className="h-4 w-4" aria-hidden="true" />
             <span>{moving ? 'Memindahkan...' : 'Pindahkan ke Sini'}</span>
@@ -600,7 +600,7 @@ export function QuickNoteModal({ parentName, onClose, onSubmit }: QuickNoteModal
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-sm font-bold text-indigo-950 hover:brightness-105 disabled:opacity-60"
+            className="h-9 px-4 rounded-lg brand-gradient shadow-md shadow-slate-900/5 text-sm font-bold text-white hover:brightness-95 disabled:opacity-60"
           >
             {saving ? 'Menyimpan...' : 'Simpan Dokumen'}
           </button>

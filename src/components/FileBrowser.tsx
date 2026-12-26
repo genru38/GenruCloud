@@ -84,7 +84,7 @@ function ImageThumbnail({ file }: { file: FileItem }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
-      <div className="h-full w-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-50 text-emerald-500">
+      <div className="h-full w-full flex flex-col items-center justify-center soft-thumbnail text-emerald-500">
         <ImageIcon className="h-7 w-7 mb-1" aria-hidden="true" />
         <span className="text-[11px] font-medium text-slate-500">Gambar</span>
       </div>
@@ -201,7 +201,7 @@ export function FileBrowser({
         {[1, 2, 3, 4, 5].map((row) => (
           <div
             key={row}
-            className="h-12 rounded-2xl border border-violet-100 bg-white/80 backdrop-blur px-4 flex items-center justify-between animate-pulse"
+            className="h-12 rounded-2xl border border-slate-200 bg-white px-4 flex items-center justify-between animate-pulse"
           >
             <div className="flex items-center gap-3">
               <div className="h-5 w-5 rounded bg-slate-200" />
@@ -222,11 +222,11 @@ export function FileBrowser({
         onDragOver={handleContainerDragOver}
         onDragLeave={() => setExternalDragActive(false)}
         onDrop={handleContainerDrop}
-        className={`rounded-3xl border-2 border-dashed bg-white/75 backdrop-blur px-6 py-16 text-center shadow-xl shadow-violet-300/40 transition-colors ${
+        className={`rounded-2xl border border-dashed bg-white px-6 py-16 text-center shadow-sm shadow-slate-900/5 transition-colors ${
           externalDragActive ? 'border-blue-500 bg-blue-50/50' : 'border-slate-300'
         }`}
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl brand-gradient text-indigo-950 shadow-lg shadow-violet-600/30 mb-4">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl brand-gradient text-white shadow-lg shadow-slate-900/5 mb-4">
           {isTrash ? <Trash2 className="h-6 w-6" /> : <Folder className="h-6 w-6" />}
         </div>
         <h2 className="font-display text-base font-semibold text-slate-900">
@@ -262,7 +262,7 @@ export function FileBrowser({
               <button
                 type="button"
                 onClick={onUploadClick}
-                className="h-10 inline-flex items-center gap-2 px-4 rounded-lg brand-gradient shadow-md shadow-violet-300/50 text-sm font-bold text-indigo-950 hover:brightness-105"
+                className="h-10 inline-flex items-center gap-2 px-4 rounded-lg brand-gradient shadow-md shadow-slate-900/5 text-sm font-bold text-white hover:brightness-95"
               >
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 <span>Unggah File Pertama</span>
@@ -294,7 +294,7 @@ export function FileBrowser({
       {/* External OS File Drop Overlay */}
       {externalDragActive && (
         <div className="fixed inset-0 z-30 pointer-events-none flex items-center justify-center bg-violet-300/30 backdrop-blur-[2px]">
-          <div className="rounded-3xl border-2 border-dashed border-pink-300 bg-white/95 px-10 py-8 text-center shadow-2xl shadow-pink-300/50">
+          <div className="rounded-3xl border-2 border-dashed border-pink-300 bg-white/95 px-10 py-8 text-center shadow-2xl shadow-slate-900/5">
             <Upload className="mx-auto h-8 w-8 text-pink-500 mb-3" />
             <p className="font-display text-base font-semibold text-slate-900">
               Lepaskan berkas untuk mengunggah ke folder ini
@@ -308,7 +308,7 @@ export function FileBrowser({
 
       {/* Multi-Select Bulk Action Bar */}
       {selectedFiles.length > 0 && !isTrash && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-200 brand-gradient-soft px-4 py-2.5 shadow-md shadow-violet-600/10">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 brand-gradient-soft px-4 py-2.5 shadow-md shadow-slate-900/5">
           <span className="text-sm font-semibold text-violet-900 tabular-nums">
             {selectedFiles.length} file dipilih
           </span>
@@ -316,7 +316,7 @@ export function FileBrowser({
             <button
               type="button"
               onClick={() => onMoveFiles(selectedFiles)}
-              className="h-8 inline-flex items-center gap-1.5 rounded-md brand-gradient shadow-md shadow-violet-300/50 px-3 text-xs font-bold text-indigo-950 hover:brightness-105 whitespace-nowrap"
+              className="h-8 inline-flex items-center gap-1.5 rounded-md brand-gradient shadow-md shadow-slate-900/5 px-3 text-xs font-bold text-white hover:brightness-95 whitespace-nowrap"
             >
               <FolderInput className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Pindahkan Terpilih</span>
@@ -345,10 +345,10 @@ export function FileBrowser({
         <div className="space-y-6">
           {folders.length > 0 && (
             <section aria-label="Daftar folder">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-3">
+              <h2 className="font-display text-sm font-semibold text-slate-700 mb-3">
                 Folder ({folders.length})
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
                 {folders.map((folder) => {
                   const colorClass = FOLDER_COLOR_CLASS[folder.color] ?? FOLDER_COLOR_CLASS.blue;
                   const isDropTarget = dragOverFolderId === folder.id;
@@ -363,7 +363,7 @@ export function FileBrowser({
                       onDragOver={(e) => handleFolderDragOver(e, folder.id)}
                       onDragLeave={() => setDragOverFolderId((cur) => (cur === folder.id ? null : cur))}
                       onDrop={(e) => handleFolderDrop(e, folder.id)}
-                      className={`group colorful-card rounded-2xl border bg-white/90 backdrop-blur p-3.5 transition-all duration-200 hover:-translate-y-0.5 ${
+                      className={`group colorful-card rounded-2xl border bg-white  p-3.5 transition-all duration-200 hover:border-blue-200 ${
                         isDropTarget
                           ? 'border-blue-500 bg-blue-50/60 ring-2 ring-blue-500/20'
                           : 'border-slate-200 hover:border-slate-300'
@@ -374,7 +374,7 @@ export function FileBrowser({
                           type="button"
                           onClick={() => !isTrash && onOpenFolder(folder.id)}
                           disabled={isTrash}
-                          className="flex-1 min-w-0 flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
+                          className="flex-1 min-w-0 flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
                         >
                           <Folder className={`h-8 w-8 shrink-0 ${colorClass}`} aria-hidden="true" />
                           <div className="min-w-0">
@@ -417,7 +417,7 @@ export function FileBrowser({
                               onClick={() => onRenameFolder(folder)}
                               aria-label={`Ganti nama folder ${folder.name}`}
                               title="Ganti nama folder"
-                              className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                              className="h-9 w-9 sm:h-8 sm:w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                             >
                               <Pencil className="h-3.5 w-3.5" />
                             </button>
@@ -426,7 +426,7 @@ export function FileBrowser({
                               onClick={() => onMoveFolder(folder)}
                               aria-label={`Pindahkan folder ${folder.name}`}
                               title="Pindahkan folder"
-                              className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-violet-600"
+                              className="h-9 w-9 sm:h-8 sm:w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-violet-600"
                             >
                               <FolderInput className="h-3.5 w-3.5" />
                             </button>
@@ -435,7 +435,7 @@ export function FileBrowser({
                               onClick={() => onDeleteFolder(folder, false)}
                               aria-label={`Hapus folder ${folder.name}`}
                               title="Hapus folder"
-                              className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-red-50 hover:text-red-600"
+                              className="h-9 w-9 sm:h-8 sm:w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-red-50 hover:text-red-600"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -451,10 +451,10 @@ export function FileBrowser({
 
           {files.length > 0 && (
             <section aria-label="Daftar berkas">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-3">
+              <h2 className="font-display text-sm font-semibold text-slate-700 mb-3">
                 Berkas ({files.length})
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
                 {files.map((file) => {
                   const isSelected = selectedFileIds.has(file.id);
                   const isImage = getFileCategory(file.mimeType, file.name) === 'image';
@@ -464,7 +464,7 @@ export function FileBrowser({
                       key={file.id}
                       draggable={!isTrash}
                       onDragStart={(e) => startInternalDrag(e, 'file', file.id)}
-                      className={`group colorful-card rounded-2xl border bg-white/90 backdrop-blur overflow-hidden transition-all duration-200 hover:-translate-y-0.5 ${
+                      className={`group colorful-card rounded-2xl border bg-white  overflow-hidden transition-all duration-200 hover:border-blue-200 ${
                         isSelected
                           ? 'border-blue-500 ring-2 ring-blue-500/15'
                           : 'border-slate-200 hover:border-slate-300'
@@ -475,7 +475,7 @@ export function FileBrowser({
                         type="button"
                         onClick={() => onPreviewFile(file)}
                         aria-label={`Pratinjau file ${file.name}`}
-                        className="block w-full h-36 bg-gradient-to-br from-sky-50 via-violet-50 to-pink-50 border-b border-violet-100 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500"
+                        className="block w-full h-36 soft-thumbnail border-b border-slate-200 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
                       >
                         {isImage ? (
                           <ImageThumbnail file={file} />
@@ -552,7 +552,7 @@ export function FileBrowser({
                                 type="button"
                                 onClick={() => onToggleStar(file)}
                                 aria-label={file.starred ? `Hapus bintang ${file.name}` : `Bintangi ${file.name}`}
-                                className={`h-7 w-7 flex items-center justify-center rounded-md hover:bg-slate-100 ${
+                                className={`h-9 w-9 sm:h-8 sm:w-8 flex items-center justify-center rounded-md hover:bg-slate-100 ${
                                   file.starred ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'
                                 }`}
                               >
@@ -564,7 +564,7 @@ export function FileBrowser({
                                   onClick={() => onMoveFiles([file])}
                                   aria-label={`Pindahkan file ${file.name}`}
                                   title="Pindahkan ke folder lain"
-                                  className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-violet-600"
+                                  className="h-9 w-9 sm:h-8 sm:w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-violet-600"
                                 >
                                   <FolderInput className="h-3.5 w-3.5" />
                                 </button>
@@ -573,7 +573,7 @@ export function FileBrowser({
                                   onClick={() => onRenameFile(file)}
                                   aria-label={`Ganti nama file ${file.name}`}
                                   title="Ganti nama file"
-                                  className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                                  className="h-9 w-9 sm:h-8 sm:w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                                 >
                                   <Pencil className="h-3.5 w-3.5" />
                                 </button>
@@ -582,7 +582,7 @@ export function FileBrowser({
                                   download={file.name}
                                   aria-label={`Unduh file ${file.name}`}
                                   title="Unduh file"
-                                  className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                                  className="h-9 w-9 sm:h-8 sm:w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                                 >
                                   <Download className="h-3.5 w-3.5" />
                                 </a>
@@ -591,7 +591,7 @@ export function FileBrowser({
                                   onClick={() => onDeleteFiles([file], false)}
                                   aria-label={`Hapus file ${file.name}`}
                                   title="Hapus file"
-                                  className="h-7 w-7 flex items-center justify-center rounded-md text-slate-500 hover:bg-red-50 hover:text-red-600"
+                                  className="h-9 w-9 sm:h-8 sm:w-8 flex items-center justify-center rounded-md text-slate-500 hover:bg-red-50 hover:text-red-600"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </button>
@@ -609,12 +609,12 @@ export function FileBrowser({
         </div>
       ) : (
         /* ==================== LIST / TABLE VIEW ==================== */
-        <div className="colorful-card rounded-2xl border border-violet-100 bg-white/90 backdrop-blur overflow-hidden">
+        <div className="colorful-card rounded-2xl border border-slate-200 bg-white overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-violet-100 brand-gradient-soft text-xs font-bold uppercase tracking-wide text-violet-800">
-                  <th className="py-2.5 pl-4 pr-3 w-10">
+                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                  <th className="py-3.5 pl-4 pr-3 w-10">
                     {!isTrash && files.length > 0 ? (
                       <button
                         type="button"
@@ -636,11 +636,11 @@ export function FileBrowser({
                       <span className="sr-only">Pilih</span>
                     )}
                   </th>
-                  <th className="py-2.5 px-3">Nama</th>
-                  <th className="py-2.5 px-3 hidden md:table-cell">Lokasi</th>
-                  <th className="py-2.5 px-3 hidden sm:table-cell text-right">Isi / Ukuran</th>
-                  <th className="py-2.5 px-3 hidden lg:table-cell text-right">Diubah</th>
-                  <th className="py-2.5 pl-3 pr-4 text-right">Aksi</th>
+                  <th className="py-3.5 px-3">Nama</th>
+                  <th className="py-3.5 px-3 hidden md:table-cell">Lokasi</th>
+                  <th className="py-3.5 px-3 hidden sm:table-cell text-right">Isi / Ukuran</th>
+                  <th className="py-3.5 px-3 hidden lg:table-cell text-right">Diubah</th>
+                  <th className="py-3.5 pl-3 pr-4 text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
@@ -663,30 +663,30 @@ export function FileBrowser({
                         isDropTarget ? 'bg-blue-50 ring-1 ring-inset ring-blue-500' : 'hover:bg-slate-50/90'
                       }`}
                     >
-                      <td className="py-2.5 pl-4 pr-3">
+                      <td className="py-3.5 pl-4 pr-3">
                         <span className="block h-4 w-4" aria-hidden="true" />
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td className="py-3.5 px-3">
                         <button
                           type="button"
                           onClick={() => !isTrash && onOpenFolder(folder.id)}
                           disabled={isTrash}
-                          className="flex items-center gap-3 text-left font-medium text-slate-900 hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
+                          className="flex items-center gap-3 text-left font-medium text-slate-900 hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
                         >
                           <Folder className={`h-5 w-5 shrink-0 ${colorClass}`} aria-hidden="true" />
                           <span className="truncate max-w-[220px] sm:max-w-[320px]">{folder.name}</span>
                         </button>
                       </td>
-                      <td className="py-2.5 px-3 hidden md:table-cell text-xs text-slate-500">
+                      <td className="py-3.5 px-3 hidden md:table-cell text-xs text-slate-500">
                         {folder.parentId ? folderNameMap.get(folder.parentId) ?? 'Subfolder' : 'Penyimpanan Saya'}
                       </td>
-                      <td className="py-2.5 px-3 hidden sm:table-cell text-right font-mono text-xs tabular-nums text-slate-500 whitespace-nowrap">
+                      <td className="py-3.5 px-3 hidden sm:table-cell text-right font-mono text-xs tabular-nums text-slate-500 whitespace-nowrap">
                         {summary}
                       </td>
-                      <td className="py-2.5 px-3 hidden lg:table-cell text-right font-mono text-xs tabular-nums text-slate-500 whitespace-nowrap">
+                      <td className="py-3.5 px-3 hidden lg:table-cell text-right font-mono text-xs tabular-nums text-slate-500 whitespace-nowrap">
                         {formatShortDate(folder.updatedAt)}
                       </td>
-                      <td className="py-2.5 pl-3 pr-4">
+                      <td className="py-3.5 pl-3 pr-4">
                         <div className="flex items-center justify-end gap-1">
                           {isTrash ? (
                             <>
@@ -758,7 +758,7 @@ export function FileBrowser({
                         isSelected ? 'bg-blue-50/70' : 'hover:bg-slate-50/90'
                       }`}
                     >
-                      <td className="py-2.5 pl-4 pr-3">
+                      <td className="py-3.5 pl-4 pr-3">
                         {!isTrash && (
                           <button
                             type="button"
@@ -774,24 +774,24 @@ export function FileBrowser({
                           </button>
                         )}
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td className="py-3.5 px-3">
                         <div className="flex items-center gap-3 min-w-0">
                           <FileTypeIcon file={file} className="h-5 w-5 shrink-0" />
                           <button
                             type="button"
                             onClick={() => onPreviewFile(file)}
-                            className="font-medium text-slate-900 hover:text-violet-700 truncate max-w-[200px] sm:max-w-[300px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
+                            className="font-medium text-slate-900 hover:text-violet-700 truncate max-w-[200px] sm:max-w-[300px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
                           >
                             {file.name}
                           </button>
                         </div>
                       </td>
-                      <td className="py-2.5 px-3 hidden md:table-cell text-xs text-slate-500">
+                      <td className="py-3.5 px-3 hidden md:table-cell text-xs text-slate-500">
                         {!isTrash ? (
                           <button
                             type="button"
                             onClick={() => onOpenFolder(file.folderId)}
-                            className="hover:text-violet-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
+                            className="hover:text-violet-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
                           >
                             {file.folderId ? folderNameMap.get(file.folderId) ?? 'Folder' : 'Penyimpanan Saya'}
                           </button>
@@ -799,13 +799,13 @@ export function FileBrowser({
                           <span>{file.folderId ? folderNameMap.get(file.folderId) ?? 'Folder' : 'Penyimpanan Saya'}</span>
                         )}
                       </td>
-                      <td className="py-2.5 px-3 hidden sm:table-cell text-right font-mono text-xs tabular-nums text-slate-600 whitespace-nowrap">
+                      <td className="py-3.5 px-3 hidden sm:table-cell text-right font-mono text-xs tabular-nums text-slate-600 whitespace-nowrap">
                         {formatBytes(file.size)}
                       </td>
-                      <td className="py-2.5 px-3 hidden lg:table-cell text-right font-mono text-xs tabular-nums text-slate-500 whitespace-nowrap">
+                      <td className="py-3.5 px-3 hidden lg:table-cell text-right font-mono text-xs tabular-nums text-slate-500 whitespace-nowrap">
                         {formatShortDate(file.updatedAt)}
                       </td>
-                      <td className="py-2.5 pl-3 pr-4">
+                      <td className="py-3.5 pl-3 pr-4">
                         <div className="flex items-center justify-end gap-1">
                           {isTrash ? (
                             <>

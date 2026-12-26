@@ -34,6 +34,24 @@ const STORAGE_ROOT = path.resolve(process.cwd(), process.env.STORAGE_ROOT || 'st
 const DB_FILE = path.join(STORAGE_ROOT, 'db.json');
 const VAULT_ROOT = path.join(STORAGE_ROOT, 'vault');
 
+// A demo account is opt-in and uses credentials supplied only to the server.
+// Its stable ID identifies legacy seeded records without relying on old logins.
+const DEMO_USER_ID = 'usr-nadia-demo';
+interface DemoConfig {
+  email: string;
+  password: string;
+}
+
+function readDemoConfig(): DemoConfig | null {
+  const email = process.env.AWANKU_DEMO_EMAIL?.trim().toLowerCase() ?? '';
+  const password = process.env.AWANKU_DEMO_PASSWORD ?? '';
+  if (!email && !password) return null;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.trim().length < 12) {
+    throw new Error('Konfigurasi demo tidak valid. Isi AWANKU_DEMO_EMAIL dan AWANKU_DEMO_PASSWORD (minimal 12 karakter), atau kosongkan keduanya.');
+  }
+  return { email, password };
+}
+
 function hashPassword(password: string, salt: string): string {
   return crypto.scryptSync(password, salt, 64).toString('hex');
 }
@@ -77,12 +95,31 @@ function moveOnDiskSafe(srcPath: string, destPath: string): void {
 
 export class LocalCloudStore {
   private state: DatabaseState;
+  private readonly demoEnabled: boolean;
 
   constructor() {
+    const demoConfig = readDemoConfig();
+    this.demoEnabled = demoConfig !== null;
     ensureDir(STORAGE_ROOT);
     ensureDir(VAULT_ROOT);
     this.state = this.loadState();
-    this.ensureDemoAccountSeeded();
+    if (demoConfig) {
+      this.ensureDemoAccountSeeded(demoConfig);
+    } else {
+      // Old demo accounts and vault contents remain on disk, but their sessions
+      // are revoked and authentication is denied until an operator enables demo.
+      if (this.revokeDemoSessions()) this.saveState();
+    }
+  }
+
+  private revokeDemoSessions(): boolean {
+    const previousCount = this.state.sessions.length;
+    this.state.sessions = this.state.sessions.filter((session) => session.userId !== DEMO_USER_ID);
+    return this.state.sessions.length !== previousCount;
+  }
+
+  private isDisabledDemo(user: StoredUser): boolean {
+    return user.id === DEMO_USER_ID && !this.demoEnabled;
   }
 
   private loadState(): DatabaseState {
@@ -160,26 +197,40 @@ export class LocalCloudStore {
     };
   }
 
-  private ensureDemoAccountSeeded(): void {
-    const demoEmail = 'nadia@awanku.id';
-    const existing = this.state.users.find((u) => u.email.toLowerCase() === demoEmail);
+  private ensureDemoAccountSeeded(config: DemoConfig): void {
+    const existing = this.state.users.find((user) => user.id === DEMO_USER_ID);
+    const emailConflict = this.state.users.some(
+      (user) => user.id !== DEMO_USER_ID && user.email.toLowerCase() === config.email
+    );
+    if (emailConflict) {
+      throw new Error('Email demo bertabrakan dengan akun lain. Gunakan email konfigurasi yang berbeda.');
+    }
     if (existing) {
-      // Ensure physical vault exists even if directory was cleaned
+      // Rotate a legacy/demo password when the operator supplies a new one.
+      // Revocation is limited to demo sessions, not other users or their files.
+      if (existing.email !== config.email || !verifyPassword(config.password, existing.passwordSalt, existing.passwordHash)) {
+        const salt = crypto.randomBytes(16).toString('hex');
+        existing.email = config.email;
+        existing.passwordSalt = salt;
+        existing.passwordHash = hashPassword(config.password, salt);
+        this.revokeDemoSessions();
+        this.saveState();
+      }
       this.getUserVaultDir(existing.id);
       return;
     }
 
     const now = new Date().toISOString();
-    const userId = 'usr-nadia-demo';
+    const userId = DEMO_USER_ID;
     const salt = crypto.randomBytes(16).toString('hex');
     const demoUser: StoredUser = {
       id: userId,
       name: 'Nadia Kusuma',
-      email: demoEmail,
+      email: config.email,
       avatarUrl: '/src/assets/images/avatar_nadia_1795363492726.jpg',
       createdAt: now,
       passwordSalt: salt,
-      passwordHash: hashPassword('awanku2026', salt),
+      passwordHash: hashPassword(config.password, salt),
     };
     this.state.users.push(demoUser);
     const vaultDir = this.getUserVaultDir(userId);
@@ -432,7 +483,7 @@ export class LocalCloudStore {
   public login(email: string, password: string): { user: UserProfile; token: string } {
     const cleanEmail = email.trim().toLowerCase();
     const user = this.state.users.find((u) => u.email.toLowerCase() === cleanEmail);
-    if (!user || !verifyPassword(password, user.passwordSalt, user.passwordHash)) {
+    if (!user || this.isDisabledDemo(user) || !verifyPassword(password, user.passwordSalt, user.passwordHash)) {
       throw new Error('Email atau kata sandi tidak sesuai.');
     }
 
@@ -448,7 +499,7 @@ export class LocalCloudStore {
     const session = this.state.sessions.find((s) => s.token === token);
     if (!session) return null;
     const user = this.state.users.find((u) => u.id === session.userId);
-    return user ? this.toPublicUser(user) : null;
+    return user && !this.isDisabledDemo(user) ? this.toPublicUser(user) : null;
   }
 
   public logout(token: string | undefined): void {
@@ -472,6 +523,9 @@ export class LocalCloudStore {
   public changePassword(userId: string, currentPassword: string, newPassword: string): void {
     const user = this.state.users.find((u) => u.id === userId);
     if (!user) throw new Error('Pengguna tidak ditemukan.');
+    if (user.id === DEMO_USER_ID) {
+      throw new Error('Kata sandi akun demo dikelola melalui konfigurasi server.');
+    }
     if (!verifyPassword(currentPassword, user.passwordSalt, user.passwordHash)) {
       throw new Error('Kata sandi saat ini tidak sesuai.');
     }

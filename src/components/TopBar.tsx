@@ -61,14 +61,14 @@ export function TopBar({
   };
 
   return (
-    <header className="sticky top-0 z-20 h-16 bg-white/70 backdrop-blur-xl border-b border-white/60 shadow-sm shadow-violet-900/5 px-4 lg:px-8 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-20 h-16 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between gap-3">
       {/* Zone 1: Mobile Menu + Contextual Breadcrumb Trail */}
       <div className="flex items-center gap-2 min-w-0 flex-1">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Buka menu navigasi"
-          className="lg:hidden h-10 w-10 flex items-center justify-center rounded-lg text-slate-600 hover:bg-violet-100 hover:text-violet-800 shrink-0"
+          className="lg:hidden h-10 w-10 flex items-center justify-center rounded-lg text-slate-600 hover:bg-blue-100 hover:text-blue-800 shrink-0"
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -92,12 +92,12 @@ export function TopBar({
                     onDragLeave={() => setDragTargetId((cur) => (cur === dropKey ? null : cur))}
                     onDrop={(e) => handleDrop(e, crumb.id)}
                     aria-current={isLast ? 'page' : undefined}
-                    className={`px-2 py-1 rounded-md text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
+                    className={`px-2 py-1 rounded-md text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                       isDragTarget
-                        ? 'bg-violet-100 text-violet-900 ring-1 ring-violet-500'
+                        ? 'bg-blue-100 text-blue-900 ring-1 ring-blue-500'
                         : isLast
                           ? 'font-bold gradient-text'
-                          : 'font-medium text-slate-600 hover:text-violet-800 hover:bg-violet-100/80'
+                          : 'font-medium text-slate-600 hover:text-blue-800 hover:bg-blue-100/80'
                     }`}
                   >
                     {crumb.name}
@@ -116,7 +116,7 @@ export function TopBar({
       {/* Zone 2: Live Search Input */}
       <div className="hidden sm:block relative w-64 md:w-72 lg:w-80 shrink-0">
         <Search
-          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-violet-500"
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-blue-500"
           aria-hidden="true"
         />
         <input
@@ -125,7 +125,7 @@ export function TopBar({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Cari file atau folder..."
-          className="w-full h-9 rounded-xl border border-violet-200/80 bg-white/80 pl-9 pr-8 text-sm text-slate-900 placeholder:text-slate-400 shadow-inner shadow-violet-600/5 focus:bg-white focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 transition-colors"
+          className="w-full h-9 rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-8 text-sm text-slate-900 placeholder:text-slate-400 shadow-inner shadow-slate-900/5 focus:bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-colors"
         />
         {searchQuery && (
           <button
@@ -141,7 +141,7 @@ export function TopBar({
 
       {/* Zone 3: View Mode Segmented Control */}
       <div
-        className="flex items-center p-1 brand-gradient-soft border border-white/70 shadow-sm shadow-violet-300/40 rounded-xl shrink-0"
+        className="flex items-center p-1 brand-gradient-soft border border-slate-200 shadow-sm shadow-slate-900/5 rounded-xl shrink-0"
         role="group"
         aria-label="Mode tampilan"
       >
@@ -152,8 +152,8 @@ export function TopBar({
           aria-label="Tampilan daftar"
           className={`h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
             viewMode === 'list'
-              ? 'brand-gradient text-indigo-950 shadow-md shadow-violet-300/50'
-              : 'text-slate-700 hover:text-violet-800 hover:bg-white/70'
+              ? 'brand-gradient text-white shadow-md shadow-slate-900/5'
+              : 'text-slate-700 hover:text-blue-800 hover:bg-slate-200/60'
           }`}
         >
           <List className="h-3.5 w-3.5" aria-hidden="true" />
@@ -166,8 +166,8 @@ export function TopBar({
           aria-label="Tampilan kisi"
           className={`h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
             viewMode === 'grid'
-              ? 'brand-gradient text-indigo-950 shadow-md shadow-violet-300/50'
-              : 'text-slate-700 hover:text-violet-800 hover:bg-white/70'
+              ? 'brand-gradient text-white shadow-md shadow-slate-900/5'
+              : 'text-slate-700 hover:text-blue-800 hover:bg-white'
           }`}
         >
           <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
